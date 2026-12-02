@@ -13,62 +13,78 @@
 <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
-<header class="hero" id="about"><div class="wrap">
+<header class="hero" id="about"><span class="blob" aria-hidden="true"></span><div class="wrap" style="display:block">
+<div>
 <div class="eyebrow">Data Scientist in training</div>
-<h1>Hi, I'm Tomiris Bakyt.</h1>
+<h1 class="hi"><img class="me" src="assets/me.jpg" alt="Tomiris Bakyt">Hi, I'm Tomiris Bakyt.</h1>
 <p>I study Statistics and Data Science at SDU University. I'm really interested in AI and data science and think it's one of the most exciting fields to work in today. In my projects I collect the data myself, clean it, build models and explain what they found.</p>
 <div class="btns">
 <a class="btn primary" href="#projects">See my projects</a>
 <a class="btn" href="https://github.com/tomirissskk" target="_blank" rel="noopener">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/tomiris-bakyt-bb7400416" target="_blank" rel="noopener">LinkedIn</a>
 </div>
-</div></header>
+</div>
+</div>
+</header>
 
 <section id="skills"><div class="wrap">
 <h2>Skills</h2>
-<div class="skill-group"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">Jupyter</span><span class="tag">Git &amp; GitHub</span></div></div>
-<div class="skill-group"><h3>Data analysis</h3><div class="tags"><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Data cleaning</span><span class="tag">Exploratory data analysis</span><span class="tag">Web scraping (requests, BeautifulSoup)</span><span class="tag">Working with APIs</span></div></div>
-<div class="skill-group"><h3>Statistics &amp; modelling</h3><div class="tags"><span class="tag">Linear regression</span><span class="tag">Logistic regression</span><span class="tag">Bayesian inference</span><span class="tag">Hypothesis testing</span><span class="tag">Time series (ARIMA)</span><span class="tag">Text analysis (TF-IDF)</span><span class="tag">Neural networks</span><span class="tag">Regularisation</span><span class="tag">statsmodels</span><span class="tag">scikit-learn</span></div></div>
-<div class="skill-group"><h3>Visualization</h3><div class="tags"><span class="tag">matplotlib</span><span class="tag">seaborn</span><span class="tag">ggplot2</span><span class="tag">plotly</span><span class="tag">Power BI</span></div></div>
-<div class="skill-group"><h3>Communication</h3><div class="tags"><span class="tag">Public relations</span><span class="tag">Outreach &amp; partnerships research</span><span class="tag">Writing for non-technical readers</span><span class="tag">Teamwork</span></div></div>
+<div class="skilltabs reveal"><div class="filters" role="tablist"><button class="chip on" role="tab" aria-selected="true" data-t="0" type="button">Programming</button><button class="chip" role="tab" aria-selected="false" data-t="1" type="button">Data</button><button class="chip" role="tab" aria-selected="false" data-t="2" type="button">Statistics</button><button class="chip" role="tab" aria-selected="false" data-t="3" type="button">Visualization</button><button class="chip" role="tab" aria-selected="false" data-t="4" type="button">Languages</button><button class="chip" role="tab" aria-selected="false" data-t="5" type="button">Communication</button></div><div class="panels"><div class="panel show" role="tabpanel" data-p="0"><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">Jupyter</span><span class="tag">Git &amp; GitHub</span></div></div><div class="panel" role="tabpanel" data-p="1"><div class="tags"><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Data cleaning</span><span class="tag">Exploratory data analysis</span><span class="tag">Web scraping (requests, BeautifulSoup)</span><span class="tag">Working with APIs</span></div></div><div class="panel" role="tabpanel" data-p="2"><div class="tags"><span class="tag">Linear regression</span><span class="tag">Logistic regression</span><span class="tag">Bayesian inference</span><span class="tag">Hypothesis testing</span><span class="tag">Time series (ARIMA)</span><span class="tag">Text analysis (TF-IDF)</span><span class="tag">Neural networks</span><span class="tag">Regularisation</span><span class="tag">statsmodels</span><span class="tag">scikit-learn</span></div></div><div class="panel" role="tabpanel" data-p="3"><div class="tags"><span class="tag">matplotlib</span><span class="tag">seaborn</span><span class="tag">ggplot2</span><span class="tag">plotly</span><span class="tag">Power BI</span></div></div><div class="panel" role="tabpanel" data-p="4"><div class="tags"><span class="tag">Kazakh · fluent</span><span class="tag">Russian · fluent</span><span class="tag">English · C1</span><span class="tag">Turkish · A2</span><span class="tag">Spanish · beginner, learning</span></div></div><div class="panel" role="tabpanel" data-p="5"><div class="tags"><span class="tag">Public relations</span><span class="tag">Outreach &amp; partnerships research</span><span class="tag">Writing for non-technical readers</span><span class="tag">Teamwork</span></div></div></div></div>
 </div></section>
 
 <section id="projects"><div class="wrap">
 <h2>Projects</h2>
+<div class="filters"><button class="chip on" data-f="all" type="button">All</button><button class="chip" data-f="scraping" type="button">Web scraping</button><button class="chip" data-f="regression" type="button">Regression</button><button class="chip" data-f="classification" type="button">Classification</button><button class="chip" data-f="nlp" type="button">Text / NLP</button></div>
 <div class="grid">
-<a class="card" href="projects/kazakhstan-book-market.html">
+<a class="card reveal" data-tags="scraping regression" href="projects/kazakhstan-book-market.html">
 <div class="thumb"><img src="assets/books-price-genre.png" alt="Book price by genre"></div>
-<div class="body"><h3>Book prices on flip.kz, a Kazakhstani online bookstore</h3><p>Scraped and cleaned 7,616 book listings from flip.kz to explore what drives price, discounts and popularity.</p><div class="meta">Python · Web scraping · Data cleaning · EDA</div></div>
+<div class="body"><h3>Book prices on flip.kz, a Kazakhstani online bookstore</h3><p>Scraped and cleaned 7,616 book listings from flip.kz to explore what drives price, discounts and popularity.</p><div class="meta">Python · Web scraping · Data cleaning · EDA</div><div class="go">Read more &rarr;</div></div>
 </a>
-<a class="card" href="projects/loveread-genres.html">
+<a class="card reveal" data-tags="scraping classification nlp" href="projects/loveread-genres.html">
 <div class="thumb"><img src="assets/loveread-arima.png" alt="ARIMA forecast of average page count"></div>
-<div class="body"><h3>What 10,000 books on LoveRead tell us about genres</h3><p>Scraped 10,192 books, tested hypotheses on book length and predicted genre from the description with 89% accuracy.</p><div class="meta">Python · Web scraping · NLP · Neural network · Power BI</div></div>
+<div class="body"><h3>What 10,000 books on LoveRead tell us about genres</h3><p>Scraped 10,192 books, tested hypotheses on book length and predicted genre from the description with 89% accuracy.</p><div class="meta">Python · Web scraping · NLP · Neural network · Power BI</div><div class="go">Read more &rarr;</div></div>
 </a>
-<a class="card" href="projects/london-temperature.html">
+<a class="card reveal" data-tags="regression" href="projects/london-temperature.html">
 <div class="thumb"><img src="assets/weather-actual-vs-pred.png" alt="Actual vs predicted temperature"></div>
-<div class="body"><h3>Predicting hourly air temperature in London</h3><p>Linear regression on 17,520 hours of weather data; explains 78% of temperature variation on unseen hours.</p><div class="meta">Python · Linear regression · API data</div></div>
+<div class="body"><h3>Predicting hourly air temperature in London</h3><p>Linear regression on 17,520 hours of weather data; explains 78% of temperature variation on unseen hours.</p><div class="meta">Python · Linear regression · API data</div><div class="go">Read more &rarr;</div></div>
 </a>
-<a class="card" href="projects/shelter-return-to-owner.html">
+<a class="card reveal" data-tags="classification" href="projects/shelter-return-to-owner.html">
 <div class="thumb"><img src="assets/shelter-confusion.png" alt="Confusion matrix"></div>
-<div class="body"><h3>Which stray animals get back home?</h3><p>Logistic regression predicting whether a shelter animal is returned to its owner; 82% accuracy vs a 70% baseline.</p><div class="meta">Python · Logistic regression · Classification</div></div>
+<div class="body"><h3>Which stray animals get back home?</h3><p>Logistic regression predicting whether a shelter animal is returned to its owner; 82% accuracy vs a 70% baseline.</p><div class="meta">Python · Logistic regression · Classification</div><div class="go">Read more &rarr;</div></div>
 </a>
 </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
+<section id="experience" class="glow"><div class="wrap">
 <h2>Experience</h2>
-<div class="job"><div><h3>PR Team Member, B2C · Extella</h3></div><div class="when">Nov 2026 – present</div></div>
-<p style="color:var(--muted)">Public relations for the consumer side of the startup: outreach to authors, writing and posting content, tracking campaign results, and researching potential partner companies.</p>
-<div class="job" style="margin-top:20px"><div><h3>Intern · Extella</h3></div><div class="when">Oct – Nov 2026 (1 month)</div></div>
-<p style="color:var(--muted)">Reached out to web app authors, helped improve the company's AI agent as an expert reviewer, and posted content.</p>
-<h3 style="margin-top:28px;font-size:1.05rem">Education</h3>
-<div class="job"><div><b>BSc Statistics and Data Science</b> · SDU University</div><div class="when">2024 – 2028 (expected)</div></div>
-<div class="job" style="margin-top:8px"><div><b>High school diploma</b> · Nazarbayev Intellectual School (NIS), Karaganda</div><div class="when">Graduated 2024</div></div>
+<div class="timeline">
+<div class="item reveal"><div class="job"><div class="org"><span class="logo" style="--c:#0f766e"><img src="assets/extella.png" alt="Ex logo" onerror="this.remove()">Ex</span><h3>PR Team Member · Extella <span class="badge">B2C direction</span></h3></div><div class="when">Nov 2026 – present</div></div><p>I work in the B2C (business-to-consumer) direction of the PR team, promoting the product to individual users. I reach out to authors, write and post content, track campaign results and research potential partner companies.</p></div>
+<div class="item reveal"><div class="job"><div class="org"><span class="logo" style="--c:#0f766e"><img src="assets/extella.png" alt="Ex logo" onerror="this.remove()">Ex</span><h3>Intern · Extella</h3></div><div class="when">Oct – Nov 2026 (1 month)</div></div><p>Reached out to web app authors, helped improve the company's AI agent as an expert reviewer, and posted content.</p></div>
+</div>
+<h2 style="margin-top:32px">Education</h2>
+<div class="timeline">
+<div class="item reveal"><div class="job"><div class="org"><span class="logo" style="--c:#1e3a8a"><img src="assets/sdu.png" alt="SDU logo" onerror="this.remove()">SDU</span><h3>BSc Statistics and Data Science · SDU University</h3></div><div class="when">2024 – 2028 (expected)</div></div></div>
+<div class="item reveal"><div class="job"><div class="org"><span class="logo" style="--c:#b45309"><img src="assets/nis.png" alt="NIS logo" onerror="this.remove()">NIS</span><h3>High school diploma · Nazarbayev Intellectual School (NIS), Karaganda</h3></div><div class="when">Graduated 2024</div></div></div>
+</div>
 </div></section>
 
 <footer id="contact"><div class="wrap">
 <b>Contact:</b> <a href="mailto:bakyttomiris2006@gmail.com" target="_blank" rel="noopener">bakyttomiris2006@gmail.com</a> · <a href="https://www.linkedin.com/in/tomiris-bakyt-bb7400416" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/tomirissskk" target="_blank" rel="noopener">GitHub</a>
 <div style="margin-top:8px">© 2026 Tomiris Bakyt</div>
 </div></footer>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',plus=el.dataset.plus?'+':'';let t0=null;const step=ts=>{t0=t0||ts;const k=reduce?1:Math.min(1,(ts-t0)/1200);el.textContent=Math.round(end*(1-(1-k)**3)).toLocaleString('en-US')+suf+(k===1?plus:'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+document.querySelectorAll('.skilltabs .chip').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.skilltabs .chip').forEach(c=>{const on=c===btn;c.classList.toggle('on',on);c.setAttribute('aria-selected',on)});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.p===btn.dataset.t))}));
+document.querySelectorAll('#projects .chip').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#projects .chip').forEach(c=>c.classList.toggle('on',c===btn));const f=btn.dataset.f;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.split(' ').includes(f)))}));
+const links=[...document.querySelectorAll('nav ul a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id],footer[id]').forEach(s=>so.observe(s));
+}
+</script>
 </body>
 </html>
