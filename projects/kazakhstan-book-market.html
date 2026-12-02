@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book prices on flip.kz, a Kazakhstani online bookstore | Tomiris Bakyt</title><link rel="stylesheet" href="../style.css"></head>
+<body><nav><div class="wrap"><a class="brand" href="../index.html">Tomiris Bakyt</a>
+<ul><li><a href="../index.html#projects">&larr; All projects</a></li></ul></div></nav>
+<div class="wrap"><article>
+<div class="tags" style="margin-bottom:12px"><span class="tag">Python</span><span class="tag">Web scraping</span><span class="tag">BeautifulSoup</span><span class="tag">pandas</span><span class="tag">Data cleaning</span><span class="tag">EDA</span></div>
+<h1>Book prices on flip.kz, a Kazakhstani online bookstore</h1>
+<p style="color:var(--muted)">Team project · SDS 106, with Dana, Aizere and Lailya.</p>
+<div class="btns" style="margin:0 0 8px"><a class="btn primary" href="https://github.com/tomirissskk/tomirissskk.github.io/blob/main/notebooks/SDS106_bookworm.ipynb" target="_blank" rel="noopener">View code (notebook)</a><a class="btn" href="https://github.com/tomirissskk/tomirissskk.github.io/blob/main/data/flip_books_original.csv.gz" target="_blank" rel="noopener">Data</a></div>
+<h2>1. Question</h2><p>How are books priced on flip.kz, one of the largest online bookstores in Kazakhstan? Do price, discount, cover type and genre relate to how popular a book is?</p>
+<h2>2. Data</h2><p>I collected the data myself by <b>web scraping</b> flip.kz catalogue pages in five genres: science fiction and fantasy, novels, action, manga and comics, and biography. One row is one book listing with its price in tenge (₸), discount, bonus points, cover, year, publisher, rating, number of reviews and stock status.</p>
+<div class="facts"><div class="fact"><b>7,616</b><span>Rows (books)</span></div><div class="fact"><b>11</b><span>Raw columns</span></div><div class="fact"><b>20</b><span>Columns after cleaning</span></div><div class="fact"><b>5</b><span>Genres</span></div></div>
+<h2>3. Method</h2><p>Scraped data is messy, so most of the work was <b>cleaning</b>: turning text such as "9 509 ₸" and "34 reviews" into numbers, handling over 4,000 unrated books, fixing impossible publication years, converting Russian delivery dates into real dates and grouping cover descriptions into hardcover, paperback and supercover.</p>
+<p>I then created new features (original price before discount, savings in tenge, price segments and a popularity score combining rating and number of reviews), checked outliers with the interquartile range rule, and explored the data with summary tables and plots to test three hypotheses about cover type, discounts and book age.</p>
+<p>Finally, we trained a <b>linear regression</b> and a <b>random forest</b> to predict price from genre, publisher, cover, discount and release date, leaving out columns calculated from the price itself (such as bonus points, which are 1% of the price) so the model could not simply read off the answer.</p>
+<h2>4. Main result</h2><p>The typical book costs <b>4,652 ₸</b> (median). Manga and comics are the most expensive genre (median 6,538 ₸) and action books the cheapest (3,146 ₸); hardcovers cost about twice as much as paperbacks (6,086 ₸ vs 3,188 ₸) but are not rated higher. Discounts work the opposite way to what we expected: the cheapest books get the biggest discounts (23% on average vs 11% for books over 8,000 ₸). Our models explain only about <b>35% of price variation</b> (typical error about 1,600 ₸), which shows that most of a book's price depends on things we did not collect, such as page count and print quality.</p>
+<figure><img src="../assets/books-price-genre.png" alt="Book price by genre"><figcaption>Book price (₸) by genre, 7,616 books: Фантастика = science fiction and fantasy, Романы = novels, Боевики = action, Манга и комиксы = manga and comics, Биография = biography. The dashed line is the average price.</figcaption></figure>
+<h2>5. What I learned</h2><p>Collecting your own data takes far longer to clean than to analyse, and <b>every cleaning decision changes the numbers</b>. I also learned to watch for leakage: our first model scored a perfect R² of 1.00 only because bonus points are calculated from the price.</p>
+</article></div>
+<footer><div class="wrap"><a href="../index.html">&larr; Back to portfolio</a></div></footer>
+</body></html>

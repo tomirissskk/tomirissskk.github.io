@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predicting hourly air temperature in London | Tomiris Bakyt</title><link rel="stylesheet" href="../style.css"></head>
+<body><nav><div class="wrap"><a class="brand" href="../index.html">Tomiris Bakyt</a>
+<ul><li><a href="../index.html#projects">&larr; All projects</a></li></ul></div></nav>
+<div class="wrap"><article>
+<div class="tags" style="margin-bottom:12px"><span class="tag">Python</span><span class="tag">Linear regression</span><span class="tag">statsmodels</span><span class="tag">scikit-learn</span><span class="tag">API data</span></div>
+<h1>Predicting hourly air temperature in London</h1>
+<p style="color:var(--muted)">Individual project · SDS 307 Modern Regression Analysis</p>
+<div class="btns" style="margin:0 0 8px"><a class="btn primary" href="https://github.com/tomirissskk/tomirissskk.github.io/blob/main/notebooks/Bakyt_Tomiris_HW1.ipynb" target="_blank" rel="noopener">View code (notebook)</a><a class="btn" href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Data</a></div>
+<h2>1. Question</h2><p>How well can a simple linear model predict the hourly air temperature in London from other weather readings and from the time of day and year? And how large are the daily and seasonal temperature cycles?</p>
+<h2>2. Data</h2><p>Historical weather data for central London from the free Open-Meteo archive, downloaded directly in the notebook through its API, so anyone can rerun it. One row is one hour between 1 January 2022 and 31 December 2023.</p>
+<div class="facts"><div class="fact"><b>17,520</b><span>Rows (hours)</span></div><div class="fact"><b>16</b><span>Weather variables</span></div><div class="fact"><b>2022–2023</b><span>Period</span></div><div class="fact"><b>0</b><span>Missing values</span></div></div>
+<h2>3. Method</h2><p>I started with a <b>simple linear regression</b> of air temperature on soil temperature to see how strongly the two move together. Then I fitted a <b>multiple linear regression</b> with humidity, air pressure, wind speed, a cloudy-hour indicator and the time of day and month.</p>
+<p>Hour and month are cycles (23:00 is next to 00:00, December is next to January), so I encoded each as a pair of <b>sine and cosine</b> terms instead of plain numbers. I held out 20% of the hours as a test set, and checked the model assumptions with residual plots and the variance inflation factor (a check that predictors do not duplicate each other).</p>
+<h2>4. Main result</h2><p>Soil temperature alone explains 93% of the variation in air temperature. Without it, the multiple model still explains <b>78% of the variation on unseen hours</b> (R² = 0.78), with an average error of <b>2.4 °C</b>. The seasonal cycle moves temperature about ±6.3 °C around the yearly average, peaking in late July–August, while the daily cycle adds about ±1.1 °C, peaking around 14:00. The biggest misses were heat-wave hours, such as a 37.9 °C hour predicted at 26.2 °C.</p>
+<figure><img src="../assets/weather-actual-vs-pred.png" alt="Actual vs predicted air temperature (°C) for 500 random test hours. Points near the red line are accurate predictions."><figcaption>Actual vs predicted air temperature (°C) for 500 random test hours. Points near the red line are accurate predictions.</figcaption></figure>
+<h2>5. What I learned</h2><p>Adding the two month terms raised the test fit from 0.42 to 0.77, so <b>how you encode time matters more than adding more variables</b>. I also learned that neighbouring hours are not independent, which makes p-values look more certain than they really are.</p>
+</article></div>
+<footer><div class="wrap"><a href="../index.html">&larr; Back to portfolio</a></div></footer>
+</body></html>

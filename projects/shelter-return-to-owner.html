@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which stray animals get back home? | Tomiris Bakyt</title><link rel="stylesheet" href="../style.css"></head>
+<body><nav><div class="wrap"><a class="brand" href="../index.html">Tomiris Bakyt</a>
+<ul><li><a href="../index.html#projects">&larr; All projects</a></li></ul></div></nav>
+<div class="wrap"><article>
+<div class="tags" style="margin-bottom:12px"><span class="tag">Python</span><span class="tag">Logistic regression</span><span class="tag">scikit-learn</span><span class="tag">Classification</span></div>
+<h1>Which stray animals get back home?</h1>
+<p style="color:var(--muted)">Individual project · SDS 307 Modern Regression Analysis</p>
+<div class="btns" style="margin:0 0 8px"><a class="btn primary" href="https://github.com/tomirissskk/tomirissskk.github.io/blob/main/notebooks/HW2_Bakyt_Tomiris.ipynb" target="_blank" rel="noopener">View code (notebook)</a><a class="btn" href="https://data.montgomerycountymd.gov/d/hsz7-ef2y" target="_blank" rel="noopener">Data</a></div>
+<h2>1. Question</h2><p>When a stray animal arrives at the Montgomery County (Maryland, USA) animal shelter, can we predict from its intake record whether it will be returned to its owner? Which characteristics make a return more likely?</p>
+<h2>2. Data</h2><p>The "OAS Animal Shelter Pathway" open dataset published by <a href="https://data.montgomerycountymd.gov/d/hsz7-ef2y" target="_blank" rel="noopener">Montgomery County, Maryland</a> (also listed on <a href="https://catalog.data.gov/dataset/oas-animal-shelter-pathway" target="_blank" rel="noopener">data.gov</a>): intake and outcome records of the county animal shelter. One row is one stray animal arriving at the shelter. I kept the 22,904 stray intakes and removed 1,451 with no recorded age. The target is 1 if the animal was returned to its owner and 0 for any other outcome (adopted, fostered, transferred or died).</p>
+<div class="facts"><div class="fact"><b>21,453</b><span>Rows (strays)</span></div><div class="fact"><b>8 (26 after encoding)</b><span>Predictors</span></div><div class="fact"><b>30%</b><span>Returned to owner</span></div><div class="fact"><b>30%</b><span>Test set</span></div></div>
+<h2>3. Method</h2><p>The outcome is yes/no, so I used <b>logistic regression</b>, which gives each animal a probability of being returned and lets me read effects as odds ratios. Predictors were age, collar, animal type, size, intake condition, where it was found and bite history. I first fitted a two-variable model (age and dog) for interpretation, then the full model.</p>
+<p>Only 30% of animals are returned, so I compared the model against a baseline that always predicts "not returned", looked at precision and recall instead of accuracy alone, tried lower decision thresholds, and tuned the regularisation strength (C) to avoid overfitting.</p>
+<h2>4. Main result</h2><p>The full model is right for <b>82% of animals</b>, compared with 70% for the baseline, and finds 71% of the animals that really go home. Dogs have about <b>15 times the odds</b> of a non-dog of the same age of being returned, and each extra 4.6 years of age roughly doubles the odds, probably because older strays are more often someone's lost pet. Lowering the threshold to 0.4 catches 80% of returns at a small cost in precision.</p>
+<figure><img src="../assets/shelter-confusion.png" alt="Confusion matrix on 6,436 test animals: correct predictions are on the diagonal."><figcaption>Confusion matrix on 6,436 test animals: correct predictions are on the diagonal.</figcaption></figure>
+<h2>5. What I learned</h2><p>With an imbalanced target, accuracy alone can look good while the model misses the cases that matter, so <b>precision, recall and the threshold choice</b> have to be part of the result. Stronger regularisation also showed me how rare categories can make coefficients unstable.</p>
+</article></div>
+<footer><div class="wrap"><a href="../index.html">&larr; Back to portfolio</a></div></footer>
+</body></html>
